@@ -651,10 +651,14 @@ impl<'a> LoadedLibrary<'a> {
     }
 }
 
+/// Error during plt function patching
 #[derive(Debug)]
 pub struct PatchError {
+    /// Absolute address
     addr: usize,
+    /// System page size
     page_size: usize,
+    /// Protection flags attempted to be set
     prot: i32,
 }
 
